@@ -9,5 +9,9 @@
 *.py    text eol=lf
 *.yml   text eol=lf
 *.yaml  text eol=lf
+# .editorconfig asks for LF in every file and `dotnet format --verify-no-changes`
+# enforces it for C#: on a CRLF checkout (core.autocrlf=true on Windows) it
+# reports ENDOFLINE on every line of every .cs file.
+*.cs    text eol=lf
 # Sourced verbatim by the Bash runners; a CRLF checkout would leave \r in image refs.
 scripts/dotnet-images.properties text eol=lf
