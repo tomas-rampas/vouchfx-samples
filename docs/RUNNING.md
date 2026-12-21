@@ -103,8 +103,9 @@ cannot be used with `dotnet tool update`, so uninstall first. Alternatively expo
 from that shell). Set `VOUCHFX_SAMPLES_CLI_VERSION` to the full version string that release
 reports from `vouchfx --version`.
 
-To check a release's runtime target and whether these samples validated it, see the
-[version compatibility table](https://vouchfx.io/compatibility/).
+For each Core release it covers, the
+[version compatibility table](https://vouchfx.io/compatibility/) lists the runtime target and
+whether these samples validated it.
 
 ```bash
 dotnet tool install --global vouchfx --version 1.4.0
