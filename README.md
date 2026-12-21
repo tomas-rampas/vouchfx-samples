@@ -21,6 +21,9 @@ application container images. Engine releases up to 1.2.1 target an earlier runt
 installing one of those on a host with only .NET 10 needs the explicit opt-in described in
 the running guide.
 
+The [version compatibility table](https://vouchfx.io/compatibility/) lists the runtime target
+for each Core release it covers and whether and how these samples validated it.
+
 ## The Sample Catalogue
 
 Application samples drive a business transaction through a real service and its database, broker or cache. Infrastructure-only samples exercise a dependency directly. Browse the providers and technology pairing for each:
