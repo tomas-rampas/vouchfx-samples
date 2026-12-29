@@ -49,7 +49,7 @@ Or standalone, once `scripts/bootstrap.*` has built the engine CLI and the `vouc
 # CLI project's own directory, not your shell's — pass an absolute suite path (as
 # scripts/run-migrations.* does) rather than a relative one.
 VOUCHFX_SAMPLES_ORDERS_API_KEY=local-dev-key-not-real \
-  dotnet run --project .vouchfx-src/src/Cli/Vouchfx.Cli/Vouchfx.Cli.csproj -c Release -- \
+  dotnet run --project .vouchfx-src/src/Cli/Vouchfx.Cli/Vouchfx.Cli.csproj -c Release --no-build -- \
   run "$(pwd)/migrations/from-postman/ported" --fail-on-env-error --fail-on-inconclusive
 ```
 

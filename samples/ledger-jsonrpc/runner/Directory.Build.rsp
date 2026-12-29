@@ -1,0 +1,12 @@
+# Report NuGet audit findings (NU1901 to NU1904) as warnings in every command-line build of
+# LedgerRunner.csproj. The engine commit in ENGINE_PIN depends on YamlDotNet 16.3.0
+# (GHSA-r5w3-c3gf-w53h) and treats warnings as errors, so restore would otherwise fail.
+# A property in LedgerRunner.csproj does not reach the engine projects it references; a
+# command-line property does. The audit stays on and the findings stay visible.
+# Keep the codes equal to those in scripts/bootstrap.*. Remove this file when ENGINE_PIN
+# moves to an engine commit with the fixed YamlDotNet.
+#
+# Both lines are needed: the restore that `dotnet build` runs does not see a -p value from
+# this file, and a build with -warnaserror still fails with -restoreProperty alone.
+-p:WarningsNotAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904
+-restoreProperty:WarningsNotAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904

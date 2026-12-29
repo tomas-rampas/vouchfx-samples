@@ -155,9 +155,11 @@
          Aspire 13.4.6 and suppresses this one advisory (Directory.Build.props in the
          engine at the commit in ENGINE_PIN holds the full reasoning). This runner
          resolves the same Aspire version and, like the engine's headless topology, never
-         starts the dashboard. Only this advisory is suppressed: NuGetAuditLevel, NoWarn
-         and WarningsNotAsErrors are untouched, so every other advisory still fails
-         restore. Remove this item when Aspire reaches 13.6.5 or later. -->
+         starts the dashboard. Only this advisory is suppressed. NuGetAuditLevel and NoWarn
+         are untouched, so every other advisory is still reported, but as a warning:
+         Directory.Build.rsp beside this file keeps NU1901 to NU1904 from failing the build
+         while the engine at ENGINE_PIN carries an affected YamlDotNet. Remove this item
+         when Aspire reaches 13.6.5 or later. -->
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-f7vh-h5g3-7jrh" />
   </ItemGroup>
 

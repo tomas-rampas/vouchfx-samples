@@ -339,7 +339,7 @@ rc=0
 bash "$ROOT/scripts/bootstrap.sh" > "$ROOT/console.log" 2>&1 || rc=$?
 [[ "$rc" -eq 0 ]] || fail "Bootstrap returned $rc."
 count_is 3
-line_is 3 'dotnet build *-c Release'
+line_is 3 'dotnet build *-c Release -p:WarningsNotAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904'
 [[ -z "$(git -C "$ROOT/.vouchfx-src" status --porcelain)" ]] || fail 'Bootstrap changed the pinned source.'
 pass
 

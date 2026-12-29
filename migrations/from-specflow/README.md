@@ -49,13 +49,13 @@ scripts/run-migrations.sh
 scripts\run-migrations.ps1
 ```
 
-Or standalone:
+Or standalone, once `scripts/bootstrap.*` has built the engine CLI and the `vouchfx-samples-orders-dotnet:local` image exists (see `samples/orders-dotnet/README.md`):
 
 ```bash
 # Note: dotnet run --project sets the launched process's working directory to the
 # CLI project's own directory, not your shell's — pass an absolute suite path (as
 # scripts/run-migrations.* does) rather than a relative one.
-dotnet run --project .vouchfx-src/src/Cli/Vouchfx.Cli/Vouchfx.Cli.csproj -c Release -- \
+dotnet run --project .vouchfx-src/src/Cli/Vouchfx.Cli/Vouchfx.Cli.csproj -c Release --no-build -- \
   run "$(pwd)/migrations/from-specflow/ported" --fail-on-env-error --fail-on-inconclusive
 ```
 
