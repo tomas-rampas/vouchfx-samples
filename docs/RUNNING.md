@@ -64,12 +64,17 @@ engine commit with the fixed package.
 If you see `error NU1903` instead while building engine source directly, the build did not go
 through `scripts/bootstrap.*`. The engine treats warnings as errors, and bootstrap passes the
 setting that exempts these four codes. Run `scripts/bootstrap.*`, then start the CLI it built from
-the repository root, replacing `--version` with the arguments you need. Give suite paths as absolute
-paths, because `dotnet run --project` starts the CLI in its own project directory:
+the repository root, replacing `--version` with the arguments you need:
 
 ```bash
 dotnet run --project .vouchfx-src/src/Cli/Vouchfx.Cli/Vouchfx.Cli.csproj -c Release --no-build -- --version
 ```
+
+- **Use absolute paths.** `dotnet run --project` starts the CLI in its own project directory, so
+  give every file or directory argument as an absolute path, such as the suite, `--html`,
+  `--junit`, `--events`, `--events-stream` and `--providers`.
+- **Make `run` strict.** Add `--fail-on-env-error` and `--fail-on-inconclusive`. Without them,
+  `run` can exit `0` on an Environment error or Inconclusive verdict.
 
 ## .NET application container images
 
@@ -286,11 +291,27 @@ The **ledger-jsonrpc sample** has a `runner/` directory — a thin custom C# run
 
 This is the **reference pattern** for bundling Community providers into one executable at build
 time, and the only way to consume them before Core 1.2.0. From 1.2.0 the stock CLI can load the
-same provider after `vouchfx providers install rpc.json-rpc`. Run the custom runner directly:
+same provider after `vouchfx providers install rpc.json-rpc`.
+
+To run the custom runner directly, first run `scripts/bootstrap.*` and build the
+`vouchfx-samples-ledger-jsonrpc:local` image (see the
+[sample README](../samples/ledger-jsonrpc/README.md#how-to-run)). Then, from the repository root,
+pass absolute paths, because the runner also starts in its own project directory:
 
 ```bash
-dotnet run --project samples/ledger-jsonrpc/runner -c Release -- \
-  samples/ledger-jsonrpc/tests --html out/ledger-report.html --junit out/ledger-results.xml
+repo_root="$(pwd)"
+dotnet run --project "$repo_root/samples/ledger-jsonrpc/runner" -c Release -- \
+  "$repo_root/samples/ledger-jsonrpc/tests" \
+  --html "$repo_root/out/ledger-jsonrpc-report.html" \
+  --junit "$repo_root/out/ledger-jsonrpc-results.xml"
+```
+
+```powershell
+$repoRoot = (Get-Location).Path
+dotnet run --project (Join-Path $repoRoot 'samples/ledger-jsonrpc/runner') -c Release -- `
+  (Join-Path $repoRoot 'samples/ledger-jsonrpc/tests') `
+  --html (Join-Path $repoRoot 'out/ledger-jsonrpc-report.html') `
+  --junit (Join-Path $repoRoot 'out/ledger-jsonrpc-results.xml')
 ```
 
 The runner produces the same JUnit XML and HTML reports as the stock CLI, and the exit codes
