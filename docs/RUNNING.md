@@ -49,6 +49,27 @@ export VOUCHFX_COMPOSE_PASSWORD
 
 In default source mode, `scripts/run-sample.*` calls `scripts/bootstrap.*` automatically the first time (whenever `.vouchfx-src/` is missing), so a completely fresh clone only needs step 2. After advancing `ENGINE_PIN`, run bootstrap explicitly to replace an existing source checkout with the new pin.
 
+### Package audit warnings from the pinned engine
+
+`scripts/bootstrap.*` and command-line builds of the `ledger-jsonrpc` runner can print NuGet
+audit warnings `NU1901` to `NU1904`. The build continues.
+
+The findings are real: the engine at `ENGINE_PIN` contains the affected package. Today that is
+YamlDotNet, reported as `NU1903` for
+[GHSA-r5w3-c3gf-w53h](https://github.com/advisories/GHSA-r5w3-c3gf-w53h). The advisory describes a
+crafted YAML document that crashes the process reading it, so run only suites you trust. The audit
+stays on, so any new advisory also appears as a warning. The remedy is to move `ENGINE_PIN` to an
+engine commit with the fixed package.
+
+If you see `error NU1903` instead while building engine source directly, the build did not go
+through `scripts/bootstrap.*`. The engine treats warnings as errors, and bootstrap passes the
+setting that exempts these four codes. Run `scripts/bootstrap.*`, then start the CLI it built from
+the repository root, replacing `--version` with the arguments you need:
+
+```bash
+dotnet run --project .vouchfx-src/src/Cli/Vouchfx.Cli/Vouchfx.Cli.csproj -c Release --no-build -- --version
+```
+
 ## .NET application container images
 
 The Orders application images build on the digest-pinned .NET 10 SDK and ASP.NET runtime

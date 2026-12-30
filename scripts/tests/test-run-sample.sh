@@ -339,7 +339,11 @@ rc=0
 bash "$ROOT/scripts/bootstrap.sh" > "$ROOT/console.log" 2>&1 || rc=$?
 [[ "$rc" -eq 0 ]] || fail "Bootstrap returned $rc."
 count_is 3
-line_is 3 'dotnet build *-c Release'
+line_is 3 'dotnet build *-c Release -p:WarningsNotAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904'
+if sed -n 3p "$VOUCHFX_SAMPLES_TEST_LOG" | grep -qiE 'NuGetAudit|NoWarn'; then fail 'Bootstrap disabled the NuGet audit or hid its findings.'; fi
+response_lines="$(tr -d '\r' < "$SCRIPT_DIR/../../samples/ledger-jsonrpc/runner/Directory.Build.rsp" | grep -vE '^(#|[[:space:]]*$)' || true)"
+expected_lines=$'-p:WarningsNotAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904\n-restoreProperty:WarningsNotAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904'
+[[ "$response_lines" == "$expected_lines" ]] || fail 'The ledger runner response file must carry exactly the audit codes that bootstrap uses, for build and restore.'
 [[ -z "$(git -C "$ROOT/.vouchfx-src" status --porcelain)" ]] || fail 'Bootstrap changed the pinned source.'
 pass
 

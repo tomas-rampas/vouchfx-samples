@@ -72,6 +72,10 @@ On Windows (PowerShell):
 .\scripts\run-sample.ps1 orders-dotnet
 ```
 
+Bootstrap can print NuGet audit warnings (`NU1901` to `NU1904`) for packages in the pinned engine,
+and the build continues. See
+[package audit warnings](docs/RUNNING.md#package-audit-warnings-from-the-pinned-engine) for what they mean.
+
 After bootstrapping, run all six samples sequentially in source mode. Supply a fresh
 disposable credential for the Compose variant:
 

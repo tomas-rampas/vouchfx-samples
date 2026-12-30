@@ -186,7 +186,7 @@ Your `.csproj` must:
    <PackageReference Include="Confluent.Kafka" Version="2.16.0" />
    ```
 
-   Use the versions in the engine's `Directory.Packages.props` at the commit in `ENGINE_PIN`: a lower version fails restore with NU1605 (package downgrade). A runner outside the engine tree does not inherit the engine's transitive security pins, so it also references the advisory-fixed `MessagePack` and `System.Security.Cryptography.Pkcs` versions directly, skips the Aspire dashboard package (`SkipAddAspireDefaultReferences`, with explicit DCP references) and repeats the engine's single audit suppression for GHSA-f7vh-h5g3-7jrh. The sample's `LedgerRunner.csproj` documents each of these.
+   Use the versions in the engine's `Directory.Packages.props` at the commit in `ENGINE_PIN`: a lower version fails restore with NU1605 (package downgrade). A runner outside the engine tree does not inherit the engine's transitive security pins, so it also references the advisory-fixed `MessagePack` and `System.Security.Cryptography.Pkcs` versions directly, skips the Aspire dashboard package (`SkipAddAspireDefaultReferences`, with explicit DCP references) and repeats the engine's single audit suppression for GHSA-f7vh-h5g3-7jrh. The sample's `LedgerRunner.csproj` documents each of these. Beside it, `Directory.Build.rsp` reports NuGet audit findings (NU1901 to NU1904) as warnings for command-line builds of the runner, including the engine projects it references; see [package audit warnings](RUNNING.md#package-audit-warnings-from-the-pinned-engine).
 
 See the [ledger-jsonrpc LedgerRunner.csproj](https://github.com/tomas-rampas/vouchfx-samples/blob/main/samples/ledger-jsonrpc/runner/LedgerRunner.csproj) for a complete example.
 

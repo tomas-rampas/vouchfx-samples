@@ -164,7 +164,12 @@ Write-BootstrapLog "Building engine CLI (Release)... this also restores the Aspi
 # earlier stopgap pin was a net8.0 build and needed -p:RollForward=Major; if the pin is ever
 # moved back to a net8.0 commit, restore that flag. run-sample.* start the CLI with
 # `dotnet run --project ... --no-build`, so nothing here depends on the target framework.
-dotnet build $CliProjectPath -c Release
+# The engine at this pin depends on YamlDotNet 16.3.0 (GHSA-r5w3-c3gf-w53h) and treats
+# warnings as errors, so NuGet audit findings would stop the restore. WarningsNotAsErrors
+# reports NU1901 to NU1904 as warnings; the audit stays on. Keep the codes equal to those in
+# samples/ledger-jsonrpc/runner/Directory.Build.rsp. Remove the argument when ENGINE_PIN
+# moves to an engine commit with the fixed YamlDotNet.
+dotnet build $CliProjectPath -c Release '-p:WarningsNotAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904'
 Assert-Success "dotnet build failed for $CliProjectPath. See the build output above for details."
 
 Write-BootstrapLog "Bootstrap complete. Engine CLI built from commit $EngineSha."

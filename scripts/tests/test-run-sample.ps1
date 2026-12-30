@@ -438,7 +438,10 @@ exit "$VOUCHFX_SAMPLES_TEST_CLI_EXIT"
     $console = @(& $shell -NoProfile -File (Join-Path $root 'scripts/bootstrap.ps1') 2>&1)
     Assert-True ($LASTEXITCODE -eq 0) "Bootstrap failed: $($console -join ' ')"
     $calls = [System.IO.File]::ReadAllLines($env:VOUCHFX_SAMPLES_TEST_LOG)
-    Assert-True ($calls.Count -eq 3 -and $calls[2] -like 'dotnet build *-c Release') 'Bootstrap must build the selected net10.0 pin with no roll-forward override.'
+    Assert-True ($calls.Count -eq 3 -and $calls[2] -like 'dotnet build *-c Release -p:WarningsNotAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904') 'Bootstrap must build the selected net10.0 pin with no roll-forward override and report the four NuGet audit codes as warnings.'
+    Assert-True ($calls[2] -notmatch 'NuGetAudit|NoWarn') 'Bootstrap must not disable the NuGet audit or hide its findings.'
+    $responseLines = @([System.IO.File]::ReadAllLines((Join-Path $repoRoot 'samples/ledger-jsonrpc/runner/Directory.Build.rsp')) | Where-Object { $_.Trim() -and -not $_.StartsWith('#') })
+    Assert-True ($responseLines.Count -eq 2 -and $responseLines[0] -ceq '-p:WarningsNotAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904' -and $responseLines[1] -ceq '-restoreProperty:WarningsNotAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904') 'The ledger runner response file must carry exactly the audit codes that bootstrap uses, for build and restore.'
     $status = @(git -C $sourceRoot status --porcelain)
     Assert-True ($LASTEXITCODE -eq 0 -and $status.Count -eq 0) 'Bootstrap must not modify the selected source checkout.'
     $passed++

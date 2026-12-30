@@ -120,7 +120,12 @@ log "Building engine CLI (Release)... this also restores the Aspire AppHost SDK'
 # earlier stopgap pin was a net8.0 build and needed -p:RollForward=Major; if the pin is ever
 # moved back to a net8.0 commit, restore that flag. run-sample.* start the CLI with
 # `dotnet run --project ... --no-build`, so nothing here depends on the target framework.
-if ! dotnet build "$CLI_PROJECT_PATH" -c Release; then
+# The engine at this pin depends on YamlDotNet 16.3.0 (GHSA-r5w3-c3gf-w53h) and treats
+# warnings as errors, so NuGet audit findings would stop the restore. WarningsNotAsErrors
+# reports NU1901 to NU1904 as warnings; the audit stays on. Keep the codes equal to those in
+# samples/ledger-jsonrpc/runner/Directory.Build.rsp. Remove the argument when ENGINE_PIN
+# moves to an engine commit with the fixed YamlDotNet.
+if ! dotnet build "$CLI_PROJECT_PATH" -c Release '-p:WarningsNotAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904'; then
   fail "dotnet build failed for ${CLI_PROJECT_PATH}. See the build output above for details."
 fi
 
