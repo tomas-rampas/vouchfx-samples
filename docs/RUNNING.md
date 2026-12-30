@@ -64,7 +64,8 @@ engine commit with the fixed package.
 If you see `error NU1903` instead while building engine source directly, the build did not go
 through `scripts/bootstrap.*`. The engine treats warnings as errors, and bootstrap passes the
 setting that exempts these four codes. Run `scripts/bootstrap.*`, then start the CLI it built from
-the repository root, replacing `--version` with the arguments you need:
+the repository root, replacing `--version` with the arguments you need. Give suite paths as absolute
+paths, because `dotnet run --project` starts the CLI in its own project directory:
 
 ```bash
 dotnet run --project .vouchfx-src/src/Cli/Vouchfx.Cli/Vouchfx.Cli.csproj -c Release --no-build -- --version
